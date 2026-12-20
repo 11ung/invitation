@@ -6,10 +6,10 @@
   <title>Hưng &amp; Gấm</title>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Great+Vibes&family=Lora:wght@400;600&display=swap">
-  <link rel="icon" type="image/png" href="/assets/images/chu-hy.webp">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="icon" type="image/png" href="./assets/images/chu-hy.webp">
+  <link rel="stylesheet" href="./assets/css/main.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="/assets/css/slide.css">
+  <link rel="stylesheet" href="./assets/css/slide.css">
 
   <!-- Luôn về đầu trang khi F5: tắt tính năng tự nhớ vị trí cuộn của trình duyệt -->
   <script>
@@ -46,7 +46,7 @@
           <svg class="stitch" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0,0.399 H0.26 C0.34,0.399 0.38,0.474 0.5,0.474 C0.62,0.474 0.66,0.399 0.74,0.399 H1" />
           </svg>
-          <img class="seal" src="/assets/images/seal-10.png">
+          <img class="seal" src="./assets/images/seal-10.png">
         </div>
 
         <button class="hit" type="button" aria-label="Mở thiệp mời" @click="open"></button>
@@ -57,7 +57,7 @@
     <main class="invite" :class="{ opened }" :inert="locked">
       <div class="music ">
         <div class="audio-toggle" :class="{ mrotate: isMusicPlaying }" @click="toggleMusic">
-          <img src="/assets/images/music-play.png" class="music-icon" style="background-color: rgb(0, 0, 0);">
+          <img src="./assets/images/music-play.png" class="music-icon" style="background-color: rgb(0, 0, 0);">
           <div class="icon-cancel" :class="{ 'd-none': isMusicPlaying }">
             <div class="icon-line"></div>
           </div>
@@ -67,10 +67,10 @@
       <section class="hero">
 
         <div class="position-relative" style="margin-bottom: 54px; padding: 0 16px;">
-          <img src="/assets/images/album/HG_5988.jpg" class="w-100 main-image">
-          <img src="/assets/images/recolored_1.png" class="icon-we-are position-absolute">
+          <img src="./assets/images/album/HG_5988.jpg" class="w-100 main-image">
+          <img src="./assets/images/recolored_1.png" class="icon-we-are position-absolute">
           <div class="icon-maried position-absolute">
-            <img src="/assets/images/recolored_2.png" class="w-100">
+            <img src="./assets/images/recolored_2.png" class="w-100">
           </div>
         </div>
 
@@ -79,7 +79,7 @@
       </section>
 
       <section class="intro">
-        <div class="xi"><img src="/assets/images/chu-hy.webp" class="w-100"></div>
+        <div class="xi"><img src="./assets/images/chu-hy.webp" class="w-100"></div>
         <p>Qua bao mùa nắng, bao mùa mưa,<br>mình tìm thấy nhau giữa cuộc đời.<br>Từ hôm nay, hai đứa chung một
           lối,<br>cùng viết tiếp câu chuyện yêu thương.</p>
         <p>
@@ -91,10 +91,10 @@
       <section class="hi" style="margin-top: 72px;">
         <div class="d-flex justify-content-center">
           <div class="position-relative" style="max-width: 440px;">
-            <div class="img-hi"><img src="/assets/images/hi.webp  " class="w-100"></div>
+            <div class="img-hi"><img src="./assets/images/hi.webp  " class="w-100"></div>
             <div class="polaroid">
               <div class="photo ph" role="img" aria-label="Ảnh cưới">
-                <img src="/assets/images/album/6768.jpg" class="w-100">
+                <img src="./assets/images/album/6768.jpg" class="w-100">
               </div>
             </div>
             <div class="words"><span>LOVE</span><span>NEVER</span><span>FAILS</span></div>
@@ -174,7 +174,7 @@
             </div>
 
             <div class="text-center mb-24" style="margin-top: 30px; font-size: 40px;">
-              <!-- <img src="/assets/images/chu-hy.webp" class="xi"> -->
+              <!-- <img src="./assets/images/chu-hy.webp" class="xi"> -->
               囍
             </div>
             <div class="text-center">
@@ -207,35 +207,35 @@
       <!-- lịch trình -->
       <section class="process" style="margin: 24px 0;">
         <div style="transform: rotate(358deg); display: flex; align-items: center;">
-          <img src="/assets/images/process.webp" class="script"> <span style="margin-left: 8px;">/ Lịch trình</span>
+          <img src="./assets/images/process.webp" class="script"> <span style="margin-left: 8px;">/ Lịch trình</span>
         </div>
 
         <div class="d-flex justify-content-center" style="margin-top: -32px;">
           <div class="text-center position-relative container fnt-12">
-            <img class="back w-100" src="/assets/images/process-back.webp">
+            <img class="back w-100" src="./assets/images/process-back.webp">
             <div class="line">
               <div class="position-relative">
                 <div class="dot dot-1"></div>
                 <div class="dot dot-2"></div>
                 <div class="dot dot-3"></div>
                 <div class="dot dot-4"></div>
-                <img src="/assets/images/line.webp" style="width: 90%;">
+                <img src="./assets/images/line.webp" style="width: 90%;">
               </div>
             </div>
             <div class="don-kh scroll-animation fade-right">
-              <img class="icon" src="/assets/images/thiep.webp"><br />
+              <img class="icon" src="./assets/images/thiep.webp"><br />
               Đón khách 10:00
             </div>
             <div class="chao-mung scroll-animation fade-left">
-              <img class="icon" src="/assets/images/banh.webp"><br />
+              <img class="icon" src="./assets/images/banh.webp"><br />
               Chào mừng 10:30
             </div>
             <div class="le-cuoi scroll-animation fade-right">
-              <img class="icon" src="/assets/images/nhan.webp"><br />
+              <img class="icon" src="./assets/images/nhan.webp"><br />
               Lễ cưới 11:00
             </div>
             <div class="tiec scroll-animation fade-left">
-              <img class="icon" src="/assets/images/tiec.webp"><br />
+              <img class="icon" src="./assets/images/tiec.webp"><br />
               Tiệc trưa 11:30
             </div>
           </div>
@@ -248,26 +248,26 @@
         </div>
         <div class="parent" style="margin: 0; padding: 0; margin-bottom: 10px; gap: 10px;">
           <div class="image-h scroll-animation zoom">
-            <img src="/assets/images/album/Bản sao của DAT_3390.jpg">
+            <img src="./assets/images/album/Bản sao của DAT_3390.jpg">
           </div>
           <div class="image-h scroll-animation zoom">
-            <img src="/assets/images/album/3558.jpg">
+            <img src="./assets/images/album/3558.jpg">
           </div>
         </div>
         <div class="parent" style="margin: 0; padding: 0;margin-bottom: 10px; gap: 10px;">
           <div class="image-h scroll-animation zoom">
-            <img src="/assets/images/album/4906.jpg">
+            <img src="./assets/images/album/4906.jpg">
           </div>
           <div class="image-h scroll-animation zoom">
-            <img src="/assets/images/album/5279.jpg">
+            <img src="./assets/images/album/5279.jpg">
           </div>
         </div>
         <div class="parent" style="margin: 0; padding: 0; gap: 10px;">
           <div class="image-h scroll-animation zoom">
-            <img src="/assets/images/album/7316.jpg">
+            <img src="./assets/images/album/7316.jpg">
           </div>
           <div class="image-h scroll-animation zoom">
-            <img src="/assets/images/album/7222.JPG">
+            <img src="./assets/images/album/7222.JPG">
           </div>
         </div>
       </div>
@@ -276,7 +276,7 @@
       <section class="time">
         <div class="head">
           <div class="script">
-            <img src="/assets/images/time.webp"> /
+            <img src="./assets/images/time.webp"> /
           </div>
           <p>Chủ Nhật, 17.01.2027 · 11:00<br>Âm lịch: ngày 10 tháng 12 năm Bính Ngọ</p>
         </div>
@@ -369,7 +369,7 @@
       </div>
 
       <div class="parent">
-        <img class="w-100" src="/assets/images/album/7077.jpg">
+        <img class="w-100" src="./assets/images/album/7077.jpg">
       </div>
 
       <!-- Form: v-model nối ô nhập với biến form; ô số người chỉ hiện khi chọn "Có" -->
@@ -505,27 +505,27 @@
         // ==============================
 
         const albumPhotos = ref([
-          '/assets/images/album/5560.jpg',
-          // '/assets/images/album/6638.jpg',
-          '/assets/images/album/6763.jpg',
-          '/assets/images/album/6449.jpg',
+          './assets/images/album/5560.jpg',
+          // './assets/images/album/6638.jpg',
+          './assets/images/album/6763.jpg',
+          './assets/images/album/6449.jpg',
 
-          '/assets/images/album/3720.jpg',
-          '/assets/images/album/3790.jpg',
-          '/assets/images/album/3802.jpg',
-          '/assets/images/album/4156.jpg',
+          './assets/images/album/3720.jpg',
+          './assets/images/album/3790.jpg',
+          './assets/images/album/3802.jpg',
+          './assets/images/album/4156.jpg',
 
-          '/assets/images/album/4596.jpg',
-          '/assets/images/album/4798.jpg',
-          '/assets/images/album/5482.jpg',
-          '/assets/images/album/5534.jpg',
-          '/assets/images/album/5079.jpg',
+          './assets/images/album/4596.jpg',
+          './assets/images/album/4798.jpg',
+          './assets/images/album/5482.jpg',
+          './assets/images/album/5534.jpg',
+          './assets/images/album/5079.jpg',
 
 
-          '/assets/images/album/7316.jpg',
-          '/assets/images/album/7369.jpg',
-          '/assets/images/album/7076.jpg',
-          '/assets/images/album/7227.jpg',
+          './assets/images/album/7316.jpg',
+          './assets/images/album/7369.jpg',
+          './assets/images/album/7076.jpg',
+          './assets/images/album/7227.jpg',
         ]);
 
         // Trạng thái album
