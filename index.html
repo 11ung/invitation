@@ -1,0 +1,849 @@
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hưng &amp; Gấm</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Great+Vibes&family=Lora:wght@400;600&display=swap">
+  <link rel="icon" type="image/png" href="/assets/images/chu-hy.webp">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/slide.css">
+
+  <!-- Luôn về đầu trang khi F5: tắt tính năng tự nhớ vị trí cuộn của trình duyệt -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    addEventListener('pageshow', () => scrollTo(0, 0));   // cả khi quay lại bằng nút Back
+  </script>
+</head>
+
+<body class="locked">
+  <div id="app" v-cloak>
+
+    <!-- ====================== BÌA PHONG BÌ ====================== -->
+    <div class="cover" :class="{ opened }" v-if="!gone">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <!-- hai vùng cắt có chung một đường cong nên khép lại khít nhau -->
+          <clipPath id="clipTop" clipPathUnits="objectBoundingBox">
+            <path d="M0,0 V0.415 H0.26 C0.34,0.415 0.38,0.49 0.5,0.49 C0.62,0.49 0.66,0.415 0.74,0.415 H1 V0 Z" />
+          </clipPath>
+          <clipPath id="clipBottom" clipPathUnits="objectBoundingBox">
+            <path d="M0,0.415 H0.26 C0.34,0.415 0.38,0.49 0.5,0.49 C0.62,0.49 0.66,0.415 0.74,0.415 H1 V1 H0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div class="stage">
+        <div class="piece bottom" aria-hidden="true">
+          <div class="layer"><cover-art :guest="guest"></cover-art></div>
+        </div>
+
+        <div class="piece top" @transitionend="onEnd">
+          <div class="layer"><cover-art :guest="guest"></cover-art></div>
+          <svg class="stitch" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0.399 H0.26 C0.34,0.399 0.38,0.474 0.5,0.474 C0.62,0.474 0.66,0.399 0.74,0.399 H1" />
+          </svg>
+          <img class="seal" src="/assets/images/seal-10.png">
+        </div>
+
+        <button class="hit" type="button" aria-label="Mở thiệp mời" @click="open"></button>
+      </div>
+    </div>
+
+    <!-- ====================== NỘI DUNG THIỆP ====================== -->
+    <main class="invite" :class="{ opened }" :inert="locked">
+      <div class="music ">
+        <div class="audio-toggle" :class="{ mrotate: isMusicPlaying }" @click="toggleMusic">
+          <img src="/assets/images/music-play.png" class="music-icon" style="background-color: rgb(0, 0, 0);">
+          <div class="icon-cancel" :class="{ 'd-none': isMusicPlaying }">
+            <div class="icon-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="hero">
+
+        <div class="position-relative" style="margin-bottom: 54px; padding: 0 16px;">
+          <img src="/assets/images/album/HG_5988.jpg" class="w-100 main-image">
+          <img src="/assets/images/recolored_1.png" class="icon-we-are position-absolute">
+          <div class="icon-maried position-absolute">
+            <img src="/assets/images/recolored_2.png" class="w-100">
+          </div>
+        </div>
+
+        <div class="couple-name">Thế Hưng <span>&amp;</span> Ngọc Gấm</div>
+        <!-- <div class="row"><span>OUR</span><span>WEDDING</span><span>DAY</span></div> -->
+      </section>
+
+      <section class="intro">
+        <div class="xi"><img src="/assets/images/chu-hy.webp" class="w-100"></div>
+        <p>Qua bao mùa nắng, bao mùa mưa,<br>mình tìm thấy nhau giữa cuộc đời.<br>Từ hôm nay, hai đứa chung một
+          lối,<br>cùng viết tiếp câu chuyện yêu thương.</p>
+        <p>
+          Trân trọng kính mời quý khách<br />
+          đến chung vui cùng gia đình chúng tôi.
+        </p>
+      </section>
+
+      <section class="hi" style="margin-top: 72px;">
+        <div class="d-flex justify-content-center">
+          <div class="position-relative" style="max-width: 440px;">
+            <div class="img-hi"><img src="/assets/images/hi.webp  " class="w-100"></div>
+            <div class="polaroid">
+              <div class="photo ph" role="img" aria-label="Ảnh cưới">
+                <img src="/assets/images/album/6768.jpg" class="w-100">
+              </div>
+            </div>
+            <div class="words"><span>LOVE</span><span>NEVER</span><span>FAILS</span></div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="info">
+        <div class="content" style="padding-bottom: 40px;">
+          <div class="font-weight families font-weight">
+            <div class="name txt-uppercase">
+              Thông tin lễ cưới
+            </div>
+          </div>
+          <div class="w-100 mt-16">
+            <div class="fnt-12 families">
+              <div class="name">
+                <span>Nhà Trai</span>
+              </div>
+              <div class="name">
+                <span>Nhà Gái</span>
+              </div>
+            </div>
+            <div class="fnt-14 families font-weight scroll-animation fade-left" style="margin-top: 4px;">
+              <div class="name" style="border-right: 0.5px solid">
+                <span>Ông. Nguyễn Thế Chuật</span>
+              </div>
+              <div class="name">
+                <span>Ông. Nguyễn Đức Chuẩn</span>
+              </div>
+            </div>
+            <div class="fnt-14 families font-weight scroll-animation fade-right">
+              <div class="name" style="border-right: 0.5px solid">
+                <span>Bà. Nguyễn Thị Nga</span>
+              </div>
+              <div class="name">
+                <span>Bà. Nguyễn Thị Én</span>
+              </div>
+            </div>
+
+            <div class="fnt-16 text-center txt-uppercase" style="margin-top: 20px;">
+              <div class="font-weight fnt-18">tiệc thân mật</div>
+              <div>Được tổ chức vào lúc 16:00, thứ bảy</div>
+              <div class="d-flex party-date">
+                <div class="ladi-line">Tháng 1</div>
+                <div style="font-size: 64px; line-height: 88px;">16</div>
+                <div class="ladi-line">Năm 2027</div>
+              </div>
+              <div style="text-transform: none; margin-bottom: 16px;">(Tức ngày 09 tháng 12 năm Bính Ngọ)</div>
+
+              <div style="text-transform: none; margin-bottom: 8x;">Tổ chức tại</div>
+
+              <div class="d-flex" style="justify-content: space-between; gap: 8px;">
+                <div>
+                  <div class="font-weight fnt-14">tư gia nhà trai</div>
+                  <div class="fnt-12" style="text-transform: none;">thôn Duyên Thành - xã Ô Diên - thành phố Hà Nội
+                  </div>
+                  <div class="btn-map">
+                    <a href="https://maps.app.goo.gl/H62DRBV1yRbL78Bx5" target="_blank">
+                      Xem chỉ đường
+                    </a>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="font-weight fnt-14">tư gia nhà gái</div>
+                  <div class="fnt-12" style="text-transform: none;">Thanh Sơn 3 - phường Lý Thường Kiệt - tỉnh Ninh Bình
+                  </div>
+                  <div class="btn-map">
+                    <a href="https://maps.app.goo.gl/yozeRf65TAoow9DF6" target="_blank">
+                      Xem chỉ đường
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mb-24" style="margin-top: 30px; font-size: 40px;">
+              <!-- <img src="/assets/images/chu-hy.webp" class="xi"> -->
+              囍
+            </div>
+            <div class="text-center">
+              <div class="txt-uppercase">
+                <div class="font-weight fnt-18">Lễ thành hôn</div>
+                <div>Được tổ chức vào lúc 11:00, chủ nhật</div>
+              </div>
+              <div class="d-flex party-date">
+                <div class="ladi-line">Tháng 1</div>
+                <div style="font-size: 64px; line-height: 88px;">17</div>
+                <div class="ladi-line">Năm 2027</div>
+              </div>
+              <div style="text-transform: none; margin-bottom: 16px;">(Tức ngày 10 tháng 12 năm Bính Ngọ)</div>
+              <div style="margin-bottom: 8x;">Tổ chức tại</div>
+              <div class="txt-uppercase">
+                <div class="font-weight fnt-14">tư gia nhà trai</div>
+                <div class="fnt-12" style="text-transform: none;">thôn Duyên Thành - xã Ô Diên - thành phố Hà Nội
+                </div>
+                <div class="btn-map">
+                  <a href="https://maps.app.goo.gl/H62DRBV1yRbL78Bx5" target="_blank">
+                    Xem chỉ đường
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- lịch trình -->
+      <section class="process" style="margin: 24px 0;">
+        <div style="transform: rotate(358deg); display: flex; align-items: center;">
+          <img src="/assets/images/process.webp" class="script"> <span style="margin-left: 8px;">/ Lịch trình</span>
+        </div>
+
+        <div class="d-flex justify-content-center" style="margin-top: -32px;">
+          <div class="text-center position-relative container fnt-12">
+            <img class="back w-100" src="/assets/images/process-back.webp">
+            <div class="line">
+              <div class="position-relative">
+                <div class="dot dot-1"></div>
+                <div class="dot dot-2"></div>
+                <div class="dot dot-3"></div>
+                <div class="dot dot-4"></div>
+                <img src="/assets/images/line.webp" style="width: 90%;">
+              </div>
+            </div>
+            <div class="don-kh scroll-animation fade-right">
+              <img class="icon" src="/assets/images/thiep.webp"><br />
+              Đón khách 10:00
+            </div>
+            <div class="chao-mung scroll-animation fade-left">
+              <img class="icon" src="/assets/images/banh.webp"><br />
+              Chào mừng 10:30
+            </div>
+            <div class="le-cuoi scroll-animation fade-right">
+              <img class="icon" src="/assets/images/nhan.webp"><br />
+              Lễ cưới 11:00
+            </div>
+            <div class="tiec scroll-animation fade-left">
+              <img class="icon" src="/assets/images/tiec.webp"><br />
+              Tiệc trưa 11:30
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="padding: 16px; background-color: var(--red-dark); margin-bottom: 40px;">
+        <div class="couple-name scroll-animation fade-down" style="margin-bottom: 16px; color: var(--sand);">Thế Hưng
+          <span>&amp;</span> Ngọc Gấm
+        </div>
+        <div class="parent" style="margin: 0; padding: 0; margin-bottom: 10px; gap: 10px;">
+          <div class="image-h scroll-animation zoom">
+            <img src="/assets/images/album/Bản sao của DAT_3390.jpg">
+          </div>
+          <div class="image-h scroll-animation zoom">
+            <img src="/assets/images/album/3558.jpg">
+          </div>
+        </div>
+        <div class="parent" style="margin: 0; padding: 0;margin-bottom: 10px; gap: 10px;">
+          <div class="image-h scroll-animation zoom">
+            <img src="/assets/images/album/4906.jpg">
+          </div>
+          <div class="image-h scroll-animation zoom">
+            <img src="/assets/images/album/5279.jpg">
+          </div>
+        </div>
+        <div class="parent" style="margin: 0; padding: 0; gap: 10px;">
+          <div class="image-h scroll-animation zoom">
+            <img src="/assets/images/album/7316.jpg">
+          </div>
+          <div class="image-h scroll-animation zoom">
+            <img src="/assets/images/album/7222.JPG">
+          </div>
+        </div>
+      </div>
+
+      <!-- Lịch tháng: ô trống + 31 ngày, ngày cưới có class is-wedding -->
+      <section class="time">
+        <div class="head">
+          <div class="script">
+            <img src="/assets/images/time.webp"> /
+          </div>
+          <p>Chủ Nhật, 17.01.2027 · 11:00<br>Âm lịch: ngày 10 tháng 12 năm Bính Ngọ</p>
+        </div>
+        <div class="month">THÁNG 01 · 2027</div>
+        <div class="cal">
+          <div v-for="w in weekdays" :key="w">{{ w }}</div>
+          <div v-for="(d, i) in cells" :key="i" :class="{ day: d, 'is-wedding': d === weddingDay }"><span v-if="d">{{ d
+              }}</span></div>
+        </div>
+      </section>
+
+      <!-- Đếm ngược: countdown là computed, tự cập nhật mỗi giây -->
+      <section class="countdown" style="margin-bottom: 20px;">
+        <div>Đếm ngược đến ngày chung đôi</div>
+        <div class="boxes">
+          <div class="box" v-for="c in countdown" :key="c.unit">
+            <div class="num">{{ c.value }}</div>
+            <div class="unit">{{ c.unit }}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALBUM SECTION -->
+      <section class="album-section" style="margin-top: 16px;">
+        <h3 class="album-title">ALBUM ẢNH</h3>
+
+        <!-- 3D CAROUSEL -->
+        <div class="album-carousel">
+          <button class="album-arrow prev" @click="prevAlbum">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <div class="album-stage">
+            <div v-for="(photo, index) in albumPhotos" :key="index" class="album-card" :class="getAlbumPosition(index)"
+              @click="openAlbum(index)">
+              <img :src="photo" alt="Wedding album">
+            </div>
+
+          </div>
+          <button class="album-arrow next" @click="nextAlbum">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+
+        </div>
+
+        <!-- DOTS -->
+        <div class="album-dots">
+          <span v-for="(photo, index) in albumPhotos" :key="index" :class="{ active: activeAlbum === index }"
+            @click="activeAlbum = index"></span>
+        </div>
+      </section>
+
+      <!-- FULLSCREEN VIEWER -->
+      <div v-if="showAlbumViewer" class="album-viewer" @click.self="closeAlbum">
+
+        <!-- COUNTER -->
+        <div class="viewer-counter">
+          {{ activeAlbum + 1 }} / {{ albumPhotos.length }}
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="viewer-toolbar">
+          <button @click="closeAlbum">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <!-- PREVIOUS -->
+        <button class="viewer-arrow prev" @click="prevAlbum">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <!-- MAIN IMAGE -->
+        <div class="viewer-image-container" @touchstart.passive="onViewerTouchStart" @touchend="onViewerTouchEnd">
+          <img :key="activeAlbum" :src="albumPhotos[activeAlbum]" class="viewer-image"
+            :style="{ transform: `scale(${zoomLevel})` }" alt="Wedding photo">
+        </div>
+
+        <!-- NEXT -->
+        <button class="viewer-arrow next" @click="nextAlbum">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <!-- THUMBNAILS -->
+        <div class="viewer-thumbnails">
+          <div v-for="(photo, index) in albumPhotos" :key="index" :ref="el => setThumbnailRef(el, index)"
+            class="viewer-thumbnail" :class="{ active: activeAlbum === index }" @click="selectAlbum(index)">
+            <img :src="photo" alt="Thumbnail">
+          </div>
+        </div>
+      </div>
+
+      <div class="parent">
+        <img class="w-100" src="/assets/images/album/7077.jpg">
+      </div>
+
+      <!-- Form: v-model nối ô nhập với biến form; ô số người chỉ hiện khi chọn "Có" -->
+      <!-- <section class="rsvp">
+        <form @submit.prevent="submit">
+          <h2>Xác nhận tham dự</h2>
+          <label for="ten">Họ và tên</label>
+          <input id="ten" name="ten" type="text" required placeholder="Nhập tên của bạn" v-model.trim="form.name">
+          <label for="thamdu">Bạn sẽ tham dự chứ?</label>
+          <select id="thamdu" name="thamdu" v-model="form.attend">
+            <option value="yes">Có, tôi sẽ tham dự</option>
+            <option value="no">Tôi bận, rất tiếc không thể tham dự</option>
+          </select>
+          <template v-if="form.attend === 'yes'">
+            <label for="songuoi">Số người tham dự</label>
+            <select id="songuoi" name="songuoi" v-model="form.count">
+              <option v-for="n in 4" :key="n" :value="n">{{ n }} người</option>
+            </select>
+          </template>
+          <button type="submit">Gửi xác nhận</button>
+          <div class="status" role="status">{{ status }}</div>
+        </form>
+      </section> -->
+
+      <section class="foot">
+        <p>Sự hiện diện của bạn<br>là niềm vui lớn nhất của chúng mình.</p>
+        <div class="font-weight fnt-20" style="color: var(--red-dark);">Hẹn gặp tại lễ cưới!</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Nạp Vue 3 từ CDN (bản global, có sẵn trình biên dịch template) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+  <script>
+    const { createApp, ref, reactive, computed, watch, onMounted, onUnmounted } = Vue;
+
+    /* ======================== CẤU HÌNH ======================== */
+    const WEDDING = new Date('2027-01-17T11:00:00+07:00');     // ngày giờ cưới
+    const RSVP_URL = '';   // dán địa chỉ nhận câu trả lời (Google Apps Script, Formspree...). Để trống = chỉ demo.
+
+    /* ---------- Component: chữ trên bìa (dùng 2 lần: mảnh trên + mảnh dưới) ---------- */
+    const CoverArt = {
+      props: ['guest'],
+      template: `
+    <div class="cover-art">
+      <div class="abs t1">
+        <div class="small">A LOVE LETTER FROM</div>
+        <h1 class="names">Thế Hưng &amp; Ngọc Gấm</h1>
+      </div>
+      <div class="abs t2">
+        <div class="small">TRÂN TRỌNG KÍNH MỜI</div>
+        <div class="guest">{{ guest }}</div>
+      </div>
+    </div>`
+    };
+
+    createApp({
+      components: { CoverArt },
+      setup() {
+        /* Tên khách lấy từ link: ?guest=Anh%20Nam */
+        const q = new URLSearchParams(location.search);
+        const guest = ref((q.get('guest') || q.get('khach') || 'Quý Khách').trim().slice(0, 60));
+
+        /* Mở bìa */
+        const opened = ref(false);    // đã bấm
+        const gone = ref(false);      // đã trượt xong, gỡ bìa
+        const locked = ref(true);     // khóa cuộn + khóa nội dung phía sau
+
+        watch(locked, v => document.body.classList.toggle('locked', v), { immediate: true });
+
+        function finish() {
+          if (gone.value) {
+            return;
+          }
+
+          gone.value = true;
+          locked.value = false;
+        }
+
+        function open() {
+          if (opened.value) {
+            return;
+          }
+          opened.value = true;
+          setTimeout(finish, 1700);
+        }
+
+        function onEnd(e) { if (e.target === e.currentTarget && e.propertyName === 'transform' && opened.value) finish(); }
+
+        /* Lịch tháng 101/2027: bắt đầu từ Thứ Hai */
+        const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+        const weddingDay = WEDDING.getDate();
+        const blanks = (new Date(WEDDING.getFullYear(), WEDDING.getMonth(), 1).getDay() + 6) % 7;
+        const cells = [...Array(blanks).fill(null), ...Array.from({ length: 31 }, (_, i) => i + 1)];
+
+        /* Đếm ngược */
+        const now = ref(Date.now());
+        let timer;
+        let observer = null;
+
+        const countdown = computed(() => {
+          const s = Math.max(0, Math.floor((WEDDING - now.value) / 1000));
+          return [
+            { value: Math.floor(s / 86400), unit: 'ngày' },
+            { value: Math.floor(s / 3600) % 24, unit: 'giờ' },
+            { value: Math.floor(s / 60) % 60, unit: 'phút' },
+            { value: s % 60, unit: 'giây' }
+          ];
+        });
+
+        /* Form xác nhận */
+        const form = reactive({ name: guest.value === 'Quý Khách' ? '' : guest.value, attend: 'yes', count: 1 });
+        const status = ref('');
+        async function submit(e) {
+          const done = form.attend === 'yes' ? 'Cảm ơn bạn, hẹn gặp nhé!' : 'Cảm ơn bạn đã phản hồi!';
+          if (!RSVP_URL) { status.value = done + ' (Bản demo: dữ liệu chưa được lưu)'; return; }
+          status.value = 'Đang gửi...';
+          try {
+            const r = await fetch(RSVP_URL, { method: 'POST', body: new FormData(e.target) });
+            if (!r.ok) throw 0;
+            status.value = done;
+          } catch { status.value = 'Chưa gửi được, bạn vui lòng thử lại.'; }
+        }
+
+        const isMusicPlaying = ref(true);
+
+        function toggleMusic() {
+          isMusicPlaying.value = !isMusicPlaying.value;
+        }
+
+        // ==============================
+        // ALBUM PHOTOS
+        // ==============================
+
+        const albumPhotos = ref([
+          '/assets/images/album/5560.jpg',
+          // '/assets/images/album/6638.jpg',
+          '/assets/images/album/6763.jpg',
+          '/assets/images/album/6449.jpg',
+
+          '/assets/images/album/3720.jpg',
+          '/assets/images/album/3790.jpg',
+          '/assets/images/album/3802.jpg',
+          '/assets/images/album/4156.jpg',
+
+          '/assets/images/album/4596.jpg',
+          '/assets/images/album/4798.jpg',
+          '/assets/images/album/5482.jpg',
+          '/assets/images/album/5534.jpg',
+          '/assets/images/album/5079.jpg',
+
+
+          '/assets/images/album/7316.jpg',
+          '/assets/images/album/7369.jpg',
+          '/assets/images/album/7076.jpg',
+          '/assets/images/album/7227.jpg',
+        ]);
+
+        // Trạng thái album
+        const activeAlbum = ref(0);
+        const showAlbumViewer = ref(false);
+
+        // Fullscreen
+        const zoomLevel = ref(1);
+        const isPlaying = ref(false);
+
+        // Slideshow
+        let slideshowInterval = null;
+
+        // Thumbnail elements
+        const thumbnailRefs = [];
+
+        const setThumbnailRef = (el, index) => {
+          if (el) {
+            thumbnailRefs[index] = el;
+          }
+        };
+
+
+        // ==============================
+        // 3D CAROUSEL
+        // ==============================
+
+        // Xác định vị trí ảnh
+        const getAlbumPosition = (index) => {
+
+          const total = albumPhotos.value.length;
+
+          let diff = index - activeAlbum.value;
+
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+
+          if (diff === 0) return 'active';
+          if (diff === -1) return 'left-1';
+          if (diff === -2) return 'left-2';
+          if (diff === 1) return 'right-1';
+          if (diff === 2) return 'right-2';
+
+          return 'hidden';
+        };
+
+
+        // ==============================
+        // NAVIGATION
+        // ==============================
+
+        const scrollActiveThumbnail = () => {
+          Vue.nextTick(() => {
+            thumbnailRefs[activeAlbum.value]?.scrollIntoView({
+              behavior: 'smooth',
+              block: 'nearest',
+              inline: 'center'
+            });
+          });
+        };
+
+        // Ảnh tiếp theo
+        const nextAlbum = () => {
+
+          activeAlbum.value =
+            (activeAlbum.value + 1) % albumPhotos.value.length;
+
+          zoomLevel.value = 1;
+
+          if (showAlbumViewer.value) {
+            scrollActiveThumbnail();
+          }
+        };
+
+        // Ảnh trước
+        const prevAlbum = () => {
+
+          activeAlbum.value =
+            (activeAlbum.value - 1 + albumPhotos.value.length)
+            % albumPhotos.value.length;
+
+          zoomLevel.value = 1;
+
+          if (showAlbumViewer.value) {
+            scrollActiveThumbnail();
+          }
+        };
+
+        // Chọn ảnh trực tiếp
+        const selectAlbum = (index) => {
+
+          activeAlbum.value = index;
+          zoomLevel.value = 1;
+
+          scrollActiveThumbnail();
+        };
+
+
+        // ==============================
+        // FULLSCREEN
+        // ==============================
+
+        // Mở album
+        const openAlbum = (index) => {
+
+          stopSlideshow();
+
+          activeAlbum.value = index;
+          zoomLevel.value = 1;
+
+          showAlbumViewer.value = true;
+
+          document.body.style.overflow = 'hidden';
+
+          scrollActiveThumbnail();
+        };
+
+        // Đóng album
+        const closeAlbum = () => {
+
+          showAlbumViewer.value = false;
+
+          stopSlideshow();
+
+          zoomLevel.value = 1;
+
+          document.body.style.overflow = '';
+        };
+
+
+        // ==============================
+        // ZOOM
+        // ==============================
+
+        const zoomIn = () => {
+          zoomLevel.value = Math.min(
+            zoomLevel.value + 0.25,
+            3
+          );
+        };
+
+        const zoomOut = () => {
+          zoomLevel.value = Math.max(
+            zoomLevel.value - 0.25,
+            1
+          );
+        };
+
+
+        // ==============================
+        // SLIDESHOW
+        // ==============================
+
+        const toggleSlideshow = () => {
+
+          if (isPlaying.value) {
+            stopSlideshow();
+          } else {
+
+            isPlaying.value = true;
+
+            slideshowInterval = setInterval(() => {
+              nextAlbum();
+            }, 3000);
+
+          }
+        };
+
+        const stopSlideshow = () => {
+
+          if (slideshowInterval) {
+            clearInterval(slideshowInterval);
+            slideshowInterval = null;
+          }
+
+          isPlaying.value = false;
+        };
+
+
+        // ==============================
+        // TOUCH SWIPE
+        // ==============================
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        const onViewerTouchStart = (event) => {
+
+          touchStartX = event.changedTouches[0].screenX;
+          touchStartY = event.changedTouches[0].screenY;
+
+        };
+
+        const onViewerTouchEnd = (event) => {
+
+          // Không vuốt chuyển ảnh khi đang zoom
+          if (zoomLevel.value > 1) return;
+
+          const endX = event.changedTouches[0].screenX;
+          const endY = event.changedTouches[0].screenY;
+
+          const diffX = endX - touchStartX;
+          const diffY = endY - touchStartY;
+
+          // Chỉ nhận thao tác vuốt ngang
+          if (Math.abs(diffX) > 50 &&
+            Math.abs(diffX) > Math.abs(diffY)) {
+
+            if (diffX < 0) {
+              nextAlbum();
+            } else {
+              prevAlbum();
+            }
+          }
+
+        };
+
+
+        // ==============================
+        // KEYBOARD
+        // ==============================
+
+        const handleAlbumKeyboard = (event) => {
+
+          if (!showAlbumViewer.value) return;
+
+          if (event.key === 'Escape') {
+            closeAlbum();
+          }
+
+          if (event.key === 'ArrowRight') {
+            nextAlbum();
+          }
+
+          if (event.key === 'ArrowLeft') {
+            prevAlbum();
+          }
+
+          if (event.code === 'Space') {
+            event.preventDefault();
+            toggleSlideshow();
+          }
+
+        };
+
+
+        onMounted(() => {
+          timer = setInterval(() => now.value = Date.now(), 1000);
+
+          window.addEventListener(
+            'keydown',
+            handleAlbumKeyboard
+          );
+
+          observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, {
+            threshold: 0.2,
+          });
+
+          document.querySelectorAll('.scroll-animation').forEach(el => {
+            observer.observe(el);
+          });
+        });
+
+        onUnmounted(() => {
+          observer?.disconnect();
+          clearInterval(timer);
+
+          window.removeEventListener(
+            'keydown',
+            handleAlbumKeyboard
+          );
+          stopSlideshow();
+          document.body.style.overflow = '';
+        });
+
+        return {
+          guest, opened, gone, locked, open, onEnd, weekdays, weddingDay, cells, countdown, form, status, submit, isMusicPlaying, toggleMusic,
+          // Album
+          albumPhotos,
+          activeAlbum,
+          showAlbumViewer,
+          getAlbumPosition,
+
+          // Navigation
+          nextAlbum,
+          prevAlbum,
+          selectAlbum,
+
+          // Fullscreen
+          openAlbum,
+          closeAlbum,
+
+          // Zoom
+          zoomLevel,
+          zoomIn,
+          zoomOut,
+
+          // Slideshow
+          isPlaying,
+          toggleSlideshow,
+
+          // Thumbnail
+          setThumbnailRef,
+
+          // Touch
+          onViewerTouchStart,
+          onViewerTouchEnd
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+
+</html>
