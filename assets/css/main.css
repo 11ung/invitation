@@ -814,6 +814,275 @@
      color: var(--sand);
  }
 
+ .thiep-mung{
+    margin-top: 32px;
+    margin-bottom: 40px;
+    animation-name: animation-wobble;
+    animation-duration: 2s;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+ }
+
+ .thiep-mung img {
+    cursor: pointer;
+ }
+
+ @keyframes animation-wobble {
+    0% {
+        transform: scale(1)
+    }
+
+    10%,20% {
+        transform: scale(.9) rotate(-3deg)
+    }
+
+    30%,50%,70%,90% {
+        transform: scale(1.1) rotate(3deg)
+    }
+
+    40%,60%,80% {
+        transform: scale(1.1) rotate(-3deg)
+    }
+
+    to {
+        transform: scale(1) rotate(0)
+    }
+}
+
+
+/* NÚT MỞ POPUP */
+.btn-gift {
+    padding: 12px 25px;
+    background: #9d0b10;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* LỚP NỀN */
+.qr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.55);
+    animation: qrFadeIn 0.25s ease;
+}
+
+/* KHUNG POPUP */
+.qr-popup {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 25px 30px;
+    background: #fcf8f1;
+    border-radius: 8px;
+    text-align: center;
+    animation: qrPopupIn 0.3s ease;
+}
+
+/* NÚT ĐÓNG */
+.qr-close {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #9d0b10;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* TIÊU ĐỀ */
+.qr-title {
+    margin: 0 0 8px;
+    color: #9d0b10;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.qr-description {
+    margin-bottom: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* DANH SÁCH QR */
+.qr-list {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* TỪNG BÊN */
+.qr-item {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 15px;
+    border: 1px solid #e8d8cb;
+    border-radius: 6px;
+    background: #fffdf9;
+}
+
+.qr-item h6 {
+    margin: 0 0 5px;
+    color: #9d0b10;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.qr-name {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ẢNH QR */
+.qr-image {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+/* NGÂN HÀNG */
+.qr-bank {
+    margin-bottom: 8px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* SỐ TÀI KHOẢN */
+.qr-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #9d0b10;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* NÚT COPY */
+.copy-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+.copy-wrapper button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 4px;
+    background: #f5ece5;
+    color: #9d0b10;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.copy-wrapper button:hover {
+    background: #9d0b10;
+    color: #fff;
+}
+
+/* TOOLTIP */
+.copy-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #9d0b10;
+    color: white;
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: tooltipFade 0.2s ease;
+}
+
+.copy-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #9d0b10;
+}
+
+/* ANIMATION */
+@keyframes qrFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes qrPopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes tooltipFade {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 5px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .qr-popup {
+        padding: 35px 15px 20px;
+    }
+
+    .qr-list {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .qr-item {
+        padding: 18px 15px;
+    }
+
+    .qr-image {
+        max-width: 180px;
+    }
+
+    .qr-title {
+        font-size: 17px;
+    }
+}
+
+
  .fnt-12 {
      font-size: 12px;
  }
@@ -1078,6 +1347,7 @@
      top: 46%;
      left: 33%;
  }
+
  .parent.img-foot img {
      width: 90%;
  }

@@ -363,6 +363,82 @@
         </div>
       </div>
 
+      <section style="margin-top: 40px;">
+        <h3 class="album-title">Gửi Quà Mừng</h3>
+        <div class="thiep-mung d-flex justify-content-center">
+          <img style="width: 144px;" src="./assets/images/qr.png" @click="showQr = true">
+        </div>
+      </section>
+
+      <!-- POPUP QR -->
+      <div class="qr-overlay" v-if="showQr" @click.self="showQr = false">
+
+        <div class="qr-popup">
+
+          <!-- NÚT ĐÓNG -->
+          <button type="button" class="qr-close" @click="showQr = false">
+            &times;
+          </button>
+
+          <h5 class="qr-title">GỬI QUÀ MỪNG CƯỚI</h5>
+          <p class="qr-description">
+            Trân trọng cảm ơn tình cảm của bạn!
+          </p>
+
+          <div class="qr-list">
+
+            <!-- CHÚ RỂ -->
+            <div class="qr-item">
+              <h6>CHÚ RỂ</h6>
+              <div class="qr-name">Thế Hưng</div>
+
+              <img class="qr-image" src="./assets/images/qr-hung.jpg" alt="QR chú rể">
+
+              <div class="qr-bank">TPBank</div>
+
+              <div class="qr-account">
+                <span>04442157001</span>
+
+                <div class="copy-wrapper">
+                  <button type="button" @click="copyAccount('04442157001', 'groom')" title="Sao chép số tài khoản">
+                    <i class="bi bi-copy"></i>
+                  </button>
+
+                  <span class="copy-tooltip" v-if="copiedAccount === 'groom'">
+                    Đã sao chép!
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CÔ DÂU -->
+            <div class="qr-item">
+              <h6>CÔ DÂU</h6>
+              <div class="qr-name">Ngọc Gấm</div>
+
+              <img class="qr-image" src="./assets/images/qr-hung.jpg" alt="QR cô dâu">
+
+              <div class="qr-bank">TPBank</div>
+
+              <div class="qr-account">
+                <span>04442157001</span>
+
+                <div class="copy-wrapper">
+                  <button type="button" @click="copyAccount('04442157001', 'bride')" title="Sao chép số tài khoản">
+                    <i class="bi bi-copy"></i>
+                  </button>
+
+                  <span class="copy-tooltip" v-if="copiedAccount === 'bride'">
+                    Đã sao chép!
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
       <div class="parent img-foot scroll-animation zoom">
         <img class="w-100" src="./assets/images/album/7077.jpg">
       </div>
@@ -528,7 +604,7 @@
           './assets/images/album/7316.jpg',
           './assets/images/album/7369.jpg',
           './assets/images/album/7076.jpg',
-          './assets/images/album/7227.jpg',
+          './assets/images/album/7227.JPG',
         ]);
 
         // Trạng thái album
@@ -831,7 +907,31 @@
           document.body.style.overflow = '';
         });
 
+        const showQr = ref(false);
+        const copiedAccount = ref(null);
+        let copyTimeout = null;
+
+        const copyAccount = async (account, type) => {
+          try {
+            await navigator.clipboard.writeText(account);
+
+            copiedAccount.value = type;
+
+            clearTimeout(copyTimeout);
+
+            copyTimeout = setTimeout(() => {
+              copiedAccount.value = null;
+            }, 2000);
+
+          } catch (error) {
+            console.error('Copy failed:', error);
+          }
+        };
+
         return {
+          showQr,
+          copiedAccount,
+          copyAccount,
           slideSection,
           guest, opened, gone, locked, open, onEnd, weekdays, weddingDay, cells, countdown, form, status, submit, isMusicPlaying, toggleMusic,
           // Album
