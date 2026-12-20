@@ -326,7 +326,7 @@
  }
 
  /* khung ảnh vòm */
-  .couple-name {
+ .couple-name {
      margin: 8px 0;
      text-align: center;
      font-family: var(--script);
@@ -538,7 +538,7 @@
      flex-direction: column;
      gap: 20px;
      text-align: center;
-     color:  var(--red-dark);
+     color: var(--red-dark);
  }
 
  .countdown .boxes {
@@ -563,31 +563,31 @@
      font-size: 13px
  }
 
-.parent {
-  width: 100%;
-  max-width: 600px;
-  display: flex;
-  gap: 8px;
-  margin: 0 auto;
-  padding: 0 16px;
-  margin: 32px 0;
-}
+ .parent {
+     width: 100%;
+     max-width: 600px;
+     display: flex;
+     gap: 8px;
+     margin: 0 auto;
+     padding: 0 16px;
+     margin: 32px 0;
+ }
 
-.image-h {
-  flex: 1;
-  min-width: 0;
-  height: 0;
-  padding-top: calc((100% - 8px) / 2 * 1.5);
-  position: relative;
-  overflow: hidden;
-}
+ .image-h {
+     flex: 1;
+     min-width: 0;
+     height: 0;
+     padding-top: calc((100% - 8px) / 2 * 1.5);
+     position: relative;
+     overflow: hidden;
+ }
 
-.image-h img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
+ .image-h img {
+     position: absolute;
+     inset: 0;
+     width: 100%;
+     height: 100%;
+ }
 
  /* =====================================================================
    10. ĐỊA CHỈ
@@ -795,16 +795,16 @@
  }
 
  .scroll-animation.zoom {
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 2s ease, transform 2s ease;
-}
+     opacity: 0;
+     transform: scale(0.6);
+     transition: opacity 2s ease, transform 2s ease;
+ }
 
-/* Khi scroll đến */
-.scroll-animation.zoom.show {
-  opacity: 1;
-  transform: scale(1);
-}
+ /* Khi scroll đến */
+ .scroll-animation.zoom.show {
+     opacity: 1;
+     transform: scale(1);
+ }
 
  .info .content {
      background: var(--red-dark);
@@ -878,7 +878,7 @@
      text-transform: uppercase;
  }
 
- .btn-map  a {
+ .btn-map a {
      padding: 4px 15px;
      background-color: var(--sand);
      border-radius: 100px;
@@ -888,7 +888,7 @@
  }
 
  .fnt-18 {
-    font-size: 18px;
+     font-size: 18px;
  }
 
  .btn-map {
@@ -914,6 +914,11 @@
      transition: opacity 1.2s ease, transform 1.2s ease;
  }
 
+ .transition-delay.scroll-animation,
+ .transition-delay .scroll-animation {
+     transition-delay: 0.5s;
+ }
+
  .fade-up {
      transform: translateY(50px);
  }
@@ -931,7 +936,7 @@
  }
 
  .fade-in {
-    animation: zoomImage 1.3s ease-out;
+     animation: zoomImage 1.3s ease-out;
  }
 
  .scroll-animation.show {
@@ -1073,6 +1078,9 @@
      top: 46%;
      left: 33%;
  }
+ .parent.img-foot img {
+     width: 90%;
+ }
 
  @media screen and (max-width: 399px) {
      .le-cuoi {
@@ -1084,6 +1092,15 @@
          top: 20%;
          left: 17%;
      }
+
+     .parent.img-foot img {
+         width: 100%;
+     }
+ }
+
+
+ .parent.img-foot {
+     justify-content: center;
  }
 
  .dot-3 {
