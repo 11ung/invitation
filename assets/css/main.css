@@ -333,7 +333,7 @@
      font-size: clamp(32px, 7.2vw, 40px)
  }
 
- .hero .couple-name span {
+ .hero .couple-name {
      color: var(--red)
  }
 

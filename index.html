@@ -12,20 +12,20 @@
   <link rel="stylesheet" href="./assets/css/slide.css">
 
   <!-- Open Graph - Facebook, Zalo, Messenger -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://11ung.github.io/invitation/">
-<meta property="og:title" content="Thiệp cưới Hưng & Gấm">
-<meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày hạnh phúc của chúng mình!">
-<meta property="og:image" content="https://11ung.github.io/invitation/assets/images/album/7369-1.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://11ung.github.io/invitation/">
+  <meta property="og:title" content="Thiệp cưới Hưng & Gấm">
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày hạnh phúc của chúng mình!">
+  <meta property="og:image" content="https://11ung.github.io/invitation/assets/images/album/7369-1.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
 
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Thiệp cưới Hưng & Gấm">
-<meta name="twitter:description" content="Trân trọng kính mời bạn đến chung vui trong ngày hạnh phúc của chúng mình!">
-<meta name="twitter:image" content="https://11ung.github.io/invitation/assets/images/album/7369-1.jpg">
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thiệp cưới Hưng & Gấm">
+  <meta name="twitter:description" content="Trân trọng kính mời bạn đến chung vui trong ngày hạnh phúc của chúng mình!">
+  <meta name="twitter:image" content="https://11ung.github.io/invitation/assets/images/album/7369-1.jpg">
 
   <!-- Luôn về đầu trang khi F5: tắt tính năng tự nhớ vị trí cuộn của trình duyệt -->
   <script>
@@ -90,7 +90,7 @@
           </div>
         </div>
 
-        <div class="couple-name">Thế Hưng <span>&amp;</span> Ngọc Gấm</div>
+        <div class="couple-name">Thế Hưng <span style="color: var(--ink);">&amp;</span> Ngọc Gấm</div>
         <!-- <div class="row"><span>OUR</span><span>WEDDING</span><span>DAY</span></div> -->
       </section>
 
@@ -246,7 +246,7 @@
             </div>
             <div class="tiec scroll-animation fade-left">
               <img class="icon" src="./assets/images/tiec.webp"><br />
-              Tiệc trưa 11:30
+              Tiệc trưa 12:00
             </div>
           </div>
         </div>
@@ -491,6 +491,7 @@
         </div>
 
       </section>
+      <audio ref="weddingMusic" src="./assets/audio/Beautiful In White.mp3" loop preload="auto"></audio>
 
     </main>
   </div>
@@ -526,6 +527,8 @@
         /* Tên khách lấy từ link: ?guest=Anh%20Nam */
         const q = new URLSearchParams(location.search);
         const guest = ref((q.get('guest') || q.get('khach') || 'Quý Khách').trim().slice(0, 60));
+        const weddingMusic = ref(null);
+
 
         /* Mở bìa */
         const opened = ref(false);    // đã bấm
@@ -544,9 +547,12 @@
         }
 
         function open() {
+
           if (opened.value) {
             return;
           }
+          weddingMusic.value.play();
+
           opened.value = true;
           setTimeout(finish, 1700);
         }
@@ -590,7 +596,13 @@
 
         const isMusicPlaying = ref(true);
 
+
         function toggleMusic() {
+          if (isMusicPlaying.value) {
+            weddingMusic.value.pause();
+          } else {
+            weddingMusic.value.play();
+          }
           isMusicPlaying.value = !isMusicPlaying.value;
         }
 
@@ -944,6 +956,7 @@
         };
 
         return {
+          weddingMusic,
           showQr,
           copiedAccount,
           copyAccount,
